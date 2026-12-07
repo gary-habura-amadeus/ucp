@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ucp.dev/schemas/lodging/booking_non_gated_loyalty.json",
+  "name": "dev.ucp.lodging.booking_non_gated_loyalty",
+  "title": "Lodging Guest Loyalty Extension",
+  "description": "Extends lodging booking with non-gating loyalty member ID capture semantics via context.membership. Successful capture is silent; malformed member IDs are communicated through messages.",
+  "$defs": {
+    "membership": {
+      "type": "object",
+      "required": [
+        "program",
+        "member_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "program": {
+          "$ref": "../common/types/reverse_domain_name.json",
+          "description": "Reverse-domain program key for this membership claim."
+        },
+        "member_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membership identifier supplied by the buyer. This value is identifying data and SHOULD be handled as sensitive.",
+          "examples": [
+            "A12345678"
+          ]
+        }
+      }
+    },
+    "dev.ucp.lodging.booking": {
+      "title": "Lodging Booking with Guest Loyalty",
+      "description": "Lodging Booking with non-gating loyalty membership capture semantics via context.membership.",
+      "allOf": [
+        {
+          "$ref": "https://ucp.dev/schemas/lodging/booking.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "context": {
+              "type": "object",
+              "additionalProperties": true,
+              "properties": {
+                "membership": {
+                  "type": "array",
+                  "description": "Structured loyalty membership claims used for non-gating member-ID capture in lodging booking flows.",
+                  "items": {
+                    "$ref": "#/$defs/membership"
+                  },
+                  "maxItems": 20,
+                  "ucp_request": {
+                    "create": "optional",
+                    "update": "optional",
+                    "complete": "omit"
+                  },
+                  "ucp_response": "omit"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

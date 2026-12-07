@@ -386,7 +386,6 @@ Both result in user handoff, but represent different booking session states:
 | `inventory_exhausted`         | The selected accommodation unit or inventory hold is no longer available |
 | `occupancy_exceeded_capacity` | Number of assigned guests exceeds physical capacity bounds               |
 | `payment_failed`              | Payment processing failed                                                |
-| `eligibility_invalid`         | Eligibility claim could not be verified at completion                    |
 
 ### Warning Presentation
 
@@ -902,6 +901,27 @@ Occupancy limits and child age thresholds supported by a physical accommodation 
 ### Context
 
 Buyer location and market context hints.
+
+When using the guest loyalty capture extension, the extension-defined
+`context.membership` field carries membership credentials:
+
+Platforms and Businesses SHOULD use capability metadata program discovery from
+[Booking Non-Gated Loyalty Extension](../extensions/booking-non-gated-loyalty.md#discovery)
+to determine supported `context.membership[].program` values.
+
+<!-- ucp:example schema=lodging/booking_non_gated_loyalty def=dev.ucp.lodging.booking target=$.context op=update direction=request -->
+```json
+{
+  "context": {
+    "membership": [
+      {
+        "program": "com.example.hotel.loyalty",
+        "member_id": "A12345678"
+      }
+    ]
+  }
+}
+```
 
 {{ schema_fields('types/context', 'lodging/booking') }}
 
